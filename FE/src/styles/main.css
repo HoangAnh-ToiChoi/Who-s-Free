@@ -169,5 +169,9 @@ body {
     --theme-progress: #ea580c;
 }
 
-
-
+/* Thẻ trôi lơ lửng ở trang giới thiệu; hướng trôi đặt qua --drift-x, --drift-y, --drift-tilt */
+@keyframes landing-drift {
+    to {
+        transform: translate(var(--drift-x), var(--drift-y)) rotate(var(--drift-tilt));
+    }
+}
