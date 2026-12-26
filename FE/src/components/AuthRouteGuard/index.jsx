@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation, useParams } from "react-router";
 import { useAuth } from "~/hooks/useAuth";
 import { useUserGroupRole } from "~/hooks/useUserGroupRole";
+import { peekSessionNotice } from "~/service/authService/authService";
 import { getSafeReturnUrl } from "~/utils/safeReturnUrl";
 
 function AuthRouteLoading() {
@@ -11,10 +12,14 @@ function AuthRouteLoading() {
   );
 }
 
-export function RequireAuth() {
+/** landing: trang giới thiệu hiện tại "/" cho khách chưa đăng nhập. */
+export function RequireAuth({ landing }) {
   const { isAuthenticated, isLoading } = useAuth();
   const location = useLocation();
 
+  // Xét trước isLoading để khách không phải chờ máy chủ thức dậy. Vừa bị đăng xuất bởi thiết bị khác thì
+  // vẫn về trang đăng nhập, vì thông báo lý do nằm ở đó.
+  if (!isAuthenticated && location.pathname === "/" && !peekSessionNotice()) return landing;
   if (isLoading) return <AuthRouteLoading />;
   if (!isAuthenticated) {
     // Giữ lại trang đang muốn vào (vd: link trong email chốt lịch) để đăng nhập/đăng ký xong quay lại đúng đó

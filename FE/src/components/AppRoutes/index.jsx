@@ -5,6 +5,7 @@ import { GuestOnly, RequireAuth, RequireLeadRole } from "~/components/AuthRouteG
 const DefaultLayout = lazy(() => import("~/layouts/DefaultLayout"));
 const AuthLayout = lazy(() => import("~/layouts/AuthLayout"));
 
+const Landing = lazy(() => import("~/pages/Landing"));
 const Home = lazy(() => import("~/pages/Home"));
 const Group = lazy(() => import("~/pages/Group"));
 const MemberMatrix = lazy(() => import("~/pages/MemberMatrix"));
@@ -72,9 +73,9 @@ function AppRoutes() {
           />
 
           {/* Main Workspace Layout */}
-          <Route element={<RequireAuth />}>
+          <Route element={<RequireAuth landing={<Landing />} />}>
             <Route element={<DefaultLayout />}>
-              {/* Landing page is Home Dashboard */}
+              {/* Khách mở "/" thấy Landing (xem RequireAuth), đã đăng nhập thấy Home */}
               <Route index element={<Home />} />
               <Route path="/home" element={<Home />} />
               {/* Legacy /groups redirects to / (Home) */}
