@@ -586,5 +586,93 @@
   "closedSession": {
     "bannerMember": "This session is past its deadline and no longer accepts changes. Contact the lead if needed.",
     "bannerLead": "This session is past its deadline, so members can no longer fill in. You can still finalize it, or extend it by editing the end date."
+  },
+  "landing": {
+    "navLabel": "Features",
+    "dotsLabel": "Change screen",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "cta": {
+      "register": "Create a free account",
+      "login": "Sign in"
+    },
+    "screens": {
+      "intro": {
+        "nav": "Intro",
+        "label": "Scheduling for groups",
+        "title": "When is everyone free?",
+        "accent": "See it at a glance.",
+        "body": "Everyone marks the times they are free. Who's Free combines them into one shared calendar, so the lead can pick a time without asking each person in the group chat.",
+        "next": "See how it works"
+      },
+      "drag": {
+        "nav": "Mark free time",
+        "label": "Mark your free time",
+        "title": "Free then?",
+        "accent": "Drag over it.",
+        "body": "The calendar is split into 30-minute cells. Press and drag to select a whole block, on a computer or a phone. Your schedule saves itself.",
+        "next": "Combine schedules"
+      },
+      "overlap": {
+        "nav": "See overlaps",
+        "label": "Your group's calendar",
+        "title": "The darker the cell,",
+        "accent": "the more people are free.",
+        "body": "The shared calendar updates as people respond. The lead sees which times suit everyone and who has not responded, and can download it as an Excel file.",
+        "next": "Pick the time"
+      },
+      "finalize": {
+        "nav": "Finalize",
+        "label": "Finalize the time",
+        "title": "Choose the best time,",
+        "accent": "then lock it in.",
+        "body": "Who's Free suggests times and tells you who would miss each one. Finalizing locks the calendar; if plans change, the lead can unlock it for editing.",
+        "next": "Tell the group"
+      },
+      "mail": {
+        "nav": "Email",
+        "label": "Email and notifications",
+        "title": "Once it's final,",
+        "accent": "everyone gets an email.",
+        "body": "An email with the date, time and note goes to every member, and a notification appears in the app. Leads also get a reminder before a calendar expires.",
+        "next": "Invite your group"
+      },
+      "invite": {
+        "nav": "Invite",
+        "label": "Start with your group",
+        "title": "Create a group, share the link,",
+        "accent": "and meet up.",
+        "body": "Invite people by link or email. Use it for study groups, club meetings or weekend coffee, completely free."
+      }
+    },
+    "demo": {
+      "daysShort": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "daysLong": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "mySchedule": "Your free time",
+      "hoursPicked": "{{hours}} hours selected",
+      "tryDrag": "Try it: press and drag on the grid",
+      "keepDragging": "That's it. The app works the same way",
+      "responded": "{{count}}/{{total}} responded",
+      "exportExcel": "Export to Excel",
+      "sessionTitle": "Project meeting",
+      "groupName": "Web project",
+      "mailSubject": "Time finalized: {{session}}",
+      "mailSent": "Sent to {{count}}/{{total}} members",
+      "reminder": "Lead reminder: tomorrow is the last day to respond",
+      "inviteLink": "Invite link",
+      "inviteEmail": "Invite by email"
+    }
   }
 }

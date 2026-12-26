@@ -586,5 +586,93 @@
   "closedSession": {
     "bannerMember": "Phiên đã quá hạn, bạn không thể điền thêm. Liên hệ trưởng nhóm nếu cần.",
     "bannerLead": "Phiên đã quá hạn nên thành viên không điền thêm được. Bạn vẫn có thể chốt lịch hoặc gia hạn bằng cách sửa ngày kết thúc."
+  },
+  "landing": {
+    "navLabel": "Các tính năng",
+    "dotsLabel": "Chuyển màn",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "cta": {
+      "register": "Tạo tài khoản miễn phí",
+      "login": "Đăng nhập"
+    },
+    "screens": {
+      "intro": {
+        "nav": "Mở đầu",
+        "label": "Xếp lịch cho cả nhóm",
+        "title": "Cả nhóm rảnh lúc nào?",
+        "accent": "Nhìn là biết.",
+        "body": "Mỗi người tô giờ rảnh của mình. Who's Free ghép lại thành một lịch chung để trưởng nhóm chốt giờ hẹn, khỏi hỏi từng người trong nhóm chat.",
+        "next": "Xem cách hoạt động"
+      },
+      "drag": {
+        "nav": "Kéo chọn giờ",
+        "label": "Kéo chọn giờ rảnh",
+        "title": "Rảnh lúc nào,",
+        "accent": "kéo lúc đó.",
+        "body": "Lịch chia theo từng ô 30 phút. Nhấn rồi kéo để chọn cả khung giờ, trên máy tính hay điện thoại đều được. Lịch tự lưu.",
+        "next": "Ghép lịch cả nhóm"
+      },
+      "overlap": {
+        "nav": "Xem giờ trùng",
+        "label": "Lịch chung của nhóm",
+        "title": "Ô càng đậm,",
+        "accent": "càng nhiều người rảnh.",
+        "body": "Ai vừa chọn giờ là lịch chung cập nhật. Trưởng nhóm thấy ngay khung giờ đủ người và ai chưa điền, cần thì tải về file Excel.",
+        "next": "Chốt lịch"
+      },
+      "finalize": {
+        "nav": "Chốt lịch",
+        "label": "Chốt lịch",
+        "title": "Chọn khung giờ hợp nhất,",
+        "accent": "bấm chốt.",
+        "body": "Who's Free gợi ý sẵn các khung giờ và cho biết ai vắng. Chốt xong lịch được khoá; đổi ý thì trưởng nhóm huỷ chốt để mọi người sửa lại.",
+        "next": "Báo cho cả nhóm"
+      },
+      "mail": {
+        "nav": "Gửi mail",
+        "label": "Email và thông báo",
+        "title": "Chốt xong,",
+        "accent": "cả nhóm có mail.",
+        "body": "Email ghi rõ ngày giờ và ghi chú được gửi tới mọi thành viên, trong web cũng có chuông báo. Trưởng nhóm còn được nhắc khi lịch sắp hết hạn.",
+        "next": "Mời nhóm của bạn"
+      },
+      "invite": {
+        "nav": "Mời nhóm",
+        "label": "Bắt đầu với nhóm của bạn",
+        "title": "Tạo nhóm, gửi link,",
+        "accent": "hẹn được ngay.",
+        "body": "Mời bạn bè bằng link hoặc email. Dùng cho học nhóm, họp câu lạc bộ hay đi cà phê cuối tuần, hoàn toàn miễn phí."
+      }
+    },
+    "demo": {
+      "daysShort": [
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "daysLong": [
+        "Thứ Hai",
+        "Thứ Ba",
+        "Thứ Tư",
+        "Thứ Năm",
+        "Thứ Sáu"
+      ],
+      "mySchedule": "Lịch rảnh của bạn",
+      "hoursPicked": "Đã chọn {{hours}} giờ",
+      "tryDrag": "Thử nhấn rồi kéo trên lưới xem",
+      "keepDragging": "Đúng rồi, trong web cũng kéo y như vậy",
+      "responded": "{{count}}/{{total}} đã chọn giờ",
+      "exportExcel": "Xuất Excel",
+      "sessionTitle": "Họp đồ án",
+      "groupName": "Đồ án Web",
+      "mailSubject": "Đã chốt lịch: {{session}}",
+      "mailSent": "Đã gửi {{count}}/{{total}} thành viên",
+      "reminder": "Nhắc trưởng nhóm: ngày mai là ngày cuối để chọn giờ",
+      "inviteLink": "Link mời tham gia",
+      "inviteEmail": "Mời qua email"
+    }
   }
 }
