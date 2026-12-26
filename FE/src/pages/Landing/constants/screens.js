@@ -3,12 +3,12 @@ export const SCREEN_IDS = ["intro", "drag", "overlap", "finalize", "mail", "invi
 
 // Nhịp chuyển màn (giây). lockMs: bỏ qua mọi lăn/vuốt trong khoảng này để không nhảy nhiều màn một lúc
 export const LIFT_TIMING = {
-  exit: 0.32,
-  enter: 0.42,
-  enterDelay: 0.16,
-  stagger: 0.03,
-  exitDelayMax: 0.06, // mảng cuối phải rời đi trước khi màn mới trồi vào
-  lockMs: 420,
+  exit: 0.45,
+  enter: 0.6,
+  enterDelay: 0.26,
+  stagger: 0.04,
+  exitDelayMax: 0.1, // mảng cuối phải rời đi trước khi màn mới trồi vào
+  lockMs: 620,
   idleMs: 120,
   reduced: 0.2,
 };
