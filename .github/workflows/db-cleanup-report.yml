@@ -1,0 +1,80 @@
+# Mỗi 7 ngày quét DB Supabase và báo cáo nên xoá gì. CHỈ ĐỌC: không tự xoá bảng hay dòng nào.
+# Xem kết quả: tab Actions → DB cleanup report → lần chạy mới nhất → Summary.
+# Dùng chung secret SUPABASE_DB_URL với db-backup.yml.
+# Repo public nên ai cũng xem được báo cáo: chỉ in tên bảng và số lượng, không in dữ liệu người dùng.
+# Lịch chỉ chạy trên nhánh mặc định (main). Chạy tay: tab Actions → DB cleanup report → Run workflow.
+name: DB cleanup report
+
+on:
+  schedule:
+    - cron: "7 1 * * 1" # 08:07 thứ Hai, giờ Việt Nam
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan database (read-only)
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          test -n "$DB_URL" || { echo "::error::Thiếu secret SUPABASE_DB_URL"; exit 1; }
+          docker run --rm -i postgres:17 \
+            psql "$DB_URL" -X -q -At -F '|' -v ON_ERROR_STOP=1 > scan.txt <<'SQL'
+          BEGIN READ ONLY;
+          SELECT 'table', c.relname, COALESCE(s.n_live_tup, 0), pg_size_pretty(pg_total_relation_size(c.oid))
+          FROM pg_class c
+          LEFT JOIN pg_stat_user_tables s ON s.relid = c.oid
+          WHERE c.relnamespace = 'public'::regnamespace AND c.relkind IN ('r', 'p')
+          ORDER BY c.relname;
+
+          SELECT 'stale', 'job_runs', 'nhật ký job cũ hơn 30 ngày', COUNT(*)
+          FROM public.job_runs WHERE started_at < NOW() - INTERVAL '30 days';
+          SELECT 'stale', 'group_invite_links', 'link mời hết hạn hoặc bị thu hồi quá 30 ngày', COUNT(*)
+          FROM public.group_invite_links WHERE LEAST(expires_at, revoked_at) < NOW() - INTERVAL '30 days';
+          SELECT 'stale', 'group_invitations', 'lời mời email hết hạn quá 30 ngày', COUNT(*)
+          FROM public.group_invitations WHERE expires_at < NOW() - INTERVAL '30 days';
+          -- 15 ngày = REFRESH_TTL_DAYS trong BE/src/models/refresh-session.model.js
+          SELECT 'stale', 'refresh_sessions', 'phiên đăng nhập đã hết hạn (15 ngày không dùng)', COUNT(*)
+          FROM public.refresh_sessions WHERE last_used_at < NOW() - INTERVAL '15 days';
+          -- Job otp-cleanup dọn sau 3 ngày, nên còn dòng quá 5 ngày nghĩa là job đó có thể đã ngừng chạy
+          SELECT 'stale', 'password_reset_otps', 'OTP hết hạn quá 5 ngày (kiểm tra job otp-cleanup)', COUNT(*)
+          FROM public.password_reset_otps WHERE expires_at < NOW() - INTERVAL '5 days';
+          COMMIT;
+          SQL
+
+      - name: Write report
+        run: |
+          grep -q '^table|' scan.txt || { echo "::error::Không đọc được bảng nào trong schema public"; exit 1; }
+          UNUSED="" STALE=""
+          while IFS='|' read -r kind name a b; do
+            if [ "$kind" = table ]; then
+              grep -rqiE "\b(from|join|into|update)[[:space:]]+(public\.)?$name\b" BE/src || UNUSED+="| \`$name\` | $a | $b |"$'\n'
+            elif [ "$kind" = stale ] && [ "$b" -gt 0 ]; then
+              STALE+="| \`$name\` | $a | $b |"$'\n'
+            fi
+          done < scan.txt
+          {
+            echo "## Báo cáo dọn DB $(TZ=Asia/Ho_Chi_Minh date +%d/%m/%Y)"
+            echo "Chỉ báo cáo, chưa xoá gì."
+            echo
+            echo "### Bảng không còn code nào trong BE/src dùng"
+            if [ -n "$UNUSED" ]; then
+              printf '| Bảng | Số dòng (ước tính) | Dung lượng |\n|---|---|---|\n%s' "$UNUSED"
+            else
+              echo "Không có."
+            fi
+            echo
+            echo "### Dữ liệu cũ có thể dọn"
+            if [ -n "$STALE" ]; then
+              printf '| Bảng | Loại | Số dòng |\n|---|---|---|\n%s' "$STALE"
+            else
+              echo "Không có."
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
